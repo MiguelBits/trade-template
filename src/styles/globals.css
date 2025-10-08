@@ -1,0 +1,177 @@
+/* Custom mobile toast styles for top-right positioning */
+@media (max-width: 639px) {
+    [data-radix-toast-root] {
+        max-width: 90vw !important;
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+
+    [data-radix-toast-viewport] {
+        top: 0 !important;
+        right: 0 !important;
+        bottom: auto !important;
+        padding: 12px !important;
+    }
+}
+
+/* Improved toast positioning and animations */
+[data-radix-toast-viewport] {
+    position: fixed !important;
+    z-index: 9999 !important;
+}
+
+/* Better toast animations for top-right positioning */
+@keyframes toast-slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-slide-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Mobile-specific toast animations for top-right */
+@media (max-width: 639px) {
+    @keyframes toast-slide-in {
+        from {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes toast-slide-out {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+    }
+}
+
+/* Toast backdrop blur and better visibility */
+[data-radix-toast-root] {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Orange border animation for toasts */
+@keyframes orange-border-pulse {
+    0% {
+        border-color: rgba(249, 115, 22, 0.3);
+        box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4);
+    }
+    50% {
+        border-color: rgba(249, 115, 22, 0.6);
+        box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+    }
+    100% {
+        border-color: rgba(249, 115, 22, 0.3);
+        box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4);
+    }
+}
+
+/* Apply orange border animation to toasts with orange variant */
+.orange-border-animation {
+    animation: orange-border-pulse 2s ease-in-out infinite;
+}
+
+/* Enhanced default toast styling with orange theme */
+[data-radix-toast-root].bg-zinc-800\/90 {
+    background: linear-gradient(135deg, rgba(39, 39, 42, 0.95), rgba(24, 24, 27, 0.95));
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    color: rgb(251, 146, 60);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(249, 115, 22, 0.1);
+}
+
+/* Hover effect for orange-themed toasts */
+[data-radix-toast-root].bg-zinc-800\/90:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(249, 115, 22, 0.2);
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+/* Toast hover effects */
+[data-radix-toast-root]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+/* Toast close button improvements */
+[data-radix-toast-root] [data-radix-toast-close] {
+    transition: all 0.2s ease;
+}
+
+[data-radix-toast-root] [data-radix-toast-close]:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+/* Orange-themed close button hover */
+[data-radix-toast-root].bg-zinc-800\/90 [data-radix-toast-close]:hover {
+    background-color: rgba(249, 115, 22, 0.2);
+    color: rgb(251, 146, 60);
+}
+
+/* Removed Aceternity UI Spotlight CSS - will be added to tailwind.config.js */
+
+/* Added for Aceternity UI Spotlight */
+@keyframes spotlight {
+    0% {
+        opacity: 0;
+        transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -40%) scale(1);
+    }
+}
+.animate-spotlight {
+    animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+/* Remove the commented out block */
+/*
+@layer utilities {
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+  .animate-spotlight {
+      animation: spotlight 2s ease 0.75s 1 forwards;
+  }
+} 
+*/

@@ -1,0 +1,25 @@
+# Node modules
+node_modules
+
+# Build artifacts
+dist
+.cache
+.next
+
+# Development files
+*.log
+.DS_Store
+.env.local
+.env.development
+
+# Test files
+__tests__
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+
+# Git files
+.git
+.github
+.gitignore 

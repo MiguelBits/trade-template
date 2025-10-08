@@ -1,0 +1,3 @@
+[submodule "tokens"]
+	path = tokens
+	url = git@github.com:thirdfy/thirdtrade-assets.git
